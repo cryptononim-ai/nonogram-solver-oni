@@ -1049,8 +1049,10 @@ function render(puzzle: Puzzle, grid: Int8Array): string {
 }
 
 function main(): void {
-  const inputRoot = process.env.NONO_INPUT ?? "/input";
-  const outputRoot = process.env.NONO_OUTPUT ?? "/output";
+  const inputRoot =
+    process.env.MAKEFUN_INPUT_DIR ?? process.env.NONO_INPUT ?? "/input";
+  const outputRoot =
+    process.env.MAKEFUN_OUTPUT_DIR ?? process.env.NONO_OUTPUT ?? "/output";
   const ids = Array.from(
     { length: 10 },
     (_, i) => `i${String(i + 1).padStart(3, "0")}`,
